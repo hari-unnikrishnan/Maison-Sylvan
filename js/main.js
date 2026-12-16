@@ -699,7 +699,7 @@
       this.reset();
     });
 
-    // GREP-T Chat Widget Controls
+    // Maison Sylvan Chat Widget Controls
     let chatCloseTimer = null;
 
     function updateChatTime() {
