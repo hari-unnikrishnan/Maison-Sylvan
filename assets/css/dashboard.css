@@ -1,0 +1,205 @@
+/* ==========================================================================
+   MAISON SYLVAN — Customer & Admin Atelier Dashboard Styles
+   ========================================================================== */
+
+.dashboard-shell {
+  padding-top: calc(var(--header-height) + 2rem);
+  padding-bottom: 4.5rem;
+  min-height: 100vh;
+  background-color: var(--ivory);
+}
+
+.dashboard-sidebar {
+  background-color: var(--forest);
+  color: var(--ivory);
+  border: 1px solid var(--border-gold);
+  padding: 1.75rem 1.25rem;
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+}
+
+.dashboard-user-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.dashboard-role-pill {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.55rem;
+  background-color: rgba(180, 154, 105, 0.2);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+}
+
+.dashboard-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dashboard-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 0.95rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(246, 243, 236, 0.84);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.28s var(--transition-luxury);
+}
+
+.dashboard-nav-btn:hover {
+  background-color: rgba(246, 243, 236, 0.08);
+  color: var(--white);
+}
+
+.dashboard-nav-btn.active {
+  background-color: var(--gold);
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.dashboard-stat-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-subtle);
+  padding: 1.4rem 1.35rem;
+  height: 100%;
+  transition: border-color 0.3s ease, transform 0.3s var(--transition-luxury);
+}
+
+.dashboard-stat-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.dashboard-stat-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+}
+
+.dashboard-stat-val {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  color: var(--forest);
+  line-height: 1.05;
+  margin-top: 0.45rem;
+}
+
+.dashboard-panel {
+  background-color: var(--white);
+  border: 1px solid var(--border-subtle);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.dashboard-table th {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+  background-color: var(--cream);
+  border-bottom: 1px solid var(--border-gold);
+  white-space: nowrap;
+}
+
+.dashboard-table td {
+  vertical-align: middle;
+  font-size: 0.88rem;
+}
+
+.product-thumb-sm {
+  width: 48px;
+  height: 62px;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--cream);
+}
+
+.image-upload-preview {
+  width: 100%;
+  max-width: 190px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid var(--border-gold);
+  background-color: var(--cream);
+}
+
+.status-badge {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid transparent;
+}
+
+.status-badge--active {
+  background-color: rgba(36, 55, 44, 0.1);
+  color: var(--forest);
+  border-color: rgba(36, 55, 44, 0.28);
+}
+
+.status-badge--low {
+  background-color: rgba(180, 154, 105, 0.2);
+  color: #7c602d;
+  border-color: var(--border-gold);
+}
+
+.status-badge--cancelled {
+  background-color: rgba(158, 42, 43, 0.1);
+  color: #9e2a2b;
+  border-color: rgba(158, 42, 43, 0.3);
+}
+
+.tracking-timeline-6 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.65rem;
+}
+
+@media (max-width: 991.98px) {
+  .dashboard-sidebar {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+
+  .dashboard-nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .dashboard-nav-btn {
+    width: auto;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .tracking-timeline-6 {
+    grid-template-columns: 1fr 1fr;
+  }
+}

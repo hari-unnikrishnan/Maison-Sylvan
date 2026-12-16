@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard — Maison Sylvan</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/account.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/preloader.css">
+</head>
+<body data-base="../" data-page="dashboard">
+  <script src="../assets/js/preloader.js"></script>
+
+  <header id="siteHeader" class="site-header header-solid always-solid">
+    <div class="container container-luxury">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html" class="brand-logo" aria-label="Maison Sylvan Home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-wordmark"><span class="brand-title">Maison Sylvan</span><span class="brand-sub">Haute Parfumerie</span></span>
+        </a>
+        <nav class="d-none d-lg-block" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li class="nav-item-wrap"><a href="../index.html" class="nav-link-item">Home</a></li>
+            <li class="nav-item-wrap"><a href="collections.html" class="nav-link-item">Collections</a></li>
+            <li class="nav-item-wrap"><a href="products.html" class="nav-link-item">Fragrances</a></li>
+            <li class="nav-item-wrap"><a href="about.html" class="nav-link-item">Our Story</a></li>
+            <li class="nav-item-wrap"><a href="journal.html" class="nav-link-item">Journal</a></li>
+            <li class="nav-item-wrap"><a href="contact.html" class="nav-link-item">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="header-icon-btn" data-bs-toggle="modal" data-bs-target="#accountDemoModal" aria-label="Atelier Account"><i class="bi bi-person"></i></button>
+          <button type="button" class="header-icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Open shopping bag"><i class="bi bi-bag"></i><span class="cart-badge js-cart-count">0</span></button>
+          <button type="button" id="mobileMenuOpen" class="mobile-menu-toggle d-lg-none" aria-label="Open menu"><i class="bi bi-list"></i></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="../index.html" class="brand-logo text-white"><span class="brand-mark">S</span><span class="brand-wordmark"><span class="brand-title">Maison Sylvan</span><span class="brand-sub">Haute Parfumerie</span></span></a>
+      <button type="button" id="mobileMenuClose" class="header-icon-btn text-white fs-3" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html">Home <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="products.html">Fragrances <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="dashboard.html">Dashboard <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+    </ul>
+  </div>
+
+  <main class="dashboard-shell">
+    <div class="container container-luxury">
+      <div class="row g-4">
+        <aside class="col-lg-3">
+          <div class="dashboard-sidebar">
+            <div class="dashboard-user-card">
+              <div id="dashSidebarAvatar" class="account-avatar-badge">M</div>
+              <div class="min-w-0">
+                <span id="dashSidebarRole" class="dashboard-role-pill mb-1">CUSTOMER</span>
+                <div id="dashSidebarName" class="font-serif fs-4 text-truncate">Member</div>
+                <div id="dashSidebarEmail" class="small text-ivory-muted text-truncate">email</div>
+              </div>
+            </div>
+
+            <ul class="dashboard-nav-list" role="navigation" aria-label="Dashboard Navigation">
+              <li><button type="button" class="dashboard-nav-btn active" data-tab="overview"><i class="bi bi-grid"></i><span>Dashboard Overview</span></button></li>
+              <li><button type="button" class="dashboard-nav-btn" data-tab="profile"><i class="bi bi-person"></i><span>My Profile</span></button></li>
+              <li><button type="button" class="dashboard-nav-btn" data-tab="orders"><i class="bi bi-receipt"></i><span>My Orders</span></button></li>
+              <li><button type="button" class="dashboard-nav-btn" data-tab="tracking"><i class="bi bi-truck"></i><span>Track Orders</span></button></li>
+              <li><button type="button" class="dashboard-nav-btn" data-tab="wishlist"><i class="bi bi-heart"></i><span>My Wishlist</span></button></li>
+              <li><button type="button" class="dashboard-nav-btn" data-tab="cart"><i class="bi bi-bag"></i><span>Shopping Cart</span></button></li>
+              <li class="js-admin-only d-none"><button type="button" class="dashboard-nav-btn" data-tab="add-product"><i class="bi bi-plus-square"></i><span>Add Product</span></button></li>
+              <li class="js-admin-only d-none"><button type="button" class="dashboard-nav-btn" data-tab="products"><i class="bi bi-box2-heart"></i><span>Manage Products</span></button></li>
+              <li><button type="button" class="dashboard-nav-btn" data-tab="settings"><i class="bi bi-gear"></i><span>Settings</span></button></li>
+              <li><button type="button" id="dashLogoutNavBtn" class="dashboard-nav-btn text-warning"><i class="bi bi-box-arrow-right"></i><span>Logout</span></button></li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="col-lg-9" aria-live="polite">
+          <div id="dashboardMainContent"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared Modals & Cart Drawer -->
+  <div class="modal fade luxury-modal" id="productDetailModal" tabindex="-1" aria-labelledby="modalProductTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><div class="modal-body p-0"><div class="row g-0">
+      <div class="col-md-6 bg-cream"><img id="modalProductImg" src="../assets/images/product-oud-essence.jpg" alt="Selected bottle" class="w-100 h-100 object-fit-cover" style="min-height: 360px;"></div>
+      <div class="col-md-6 p-4 p-lg-5 d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex justify-content-between align-items-start mb-2"><span id="modalProductCollection" class="small text-uppercase text-muted">Collection</span><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <h3 id="modalProductTitle" class="font-serif display-6 mb-1">Product</h3>
+          <p id="modalProductCategory" class="small text-uppercase text-gold fw-semibold mb-3">Category</p>
+          <p id="modalProductStory" class="small text-muted mb-4"></p>
+          <div class="border-top border-bottom py-3 mb-4 small">
+            <div class="mb-2"><strong class="text-uppercase">Top:</strong> <span id="modalNoteTop"></span></div>
+            <div class="mb-2"><strong class="text-uppercase">Heart:</strong> <span id="modalNoteHeart"></span></div>
+            <div><strong class="text-uppercase">Base:</strong> <span id="modalNoteBase"></span></div>
+          </div>
+          <div class="mb-4"><span class="d-block small text-uppercase text-muted mb-2">Flacon Size</span><div class="d-flex gap-2"><button type="button" class="size-option-btn js-modal-size active" data-size="50ml">50 ml</button><button type="button" class="size-option-btn js-modal-size" data-size="100ml">100 ml</button></div></div>
+        </div>
+        <div class="d-flex align-items-center justify-content-between gap-3"><span id="modalProductPrice" class="font-serif fs-2 text-forest">$245</span><button type="button" id="modalAddToCartBtn" class="btn-luxury flex-grow-1" data-product-id="" data-size="50ml"><span>Add to Bag</span></button></div>
+      </div>
+    </div></div></div></div>
+  </div>
+  <div class="modal fade luxury-modal" id="accountDemoModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"></div></div></div>
+  <div class="offcanvas offcanvas-end luxury-offcanvas" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+    <div class="offcanvas-header border-bottom py-3 px-4"><div><h4 class="offcanvas-title font-serif fs-3 mb-0" id="cartDrawerLabel">Shopping Bag</h4></div><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+    <div class="offcanvas-body px-4 d-flex flex-column justify-content-between"><div id="cartItemsContainer"></div><div id="cartDrawerFooter" class="pt-3 border-top mt-3 d-none"><div class="d-flex justify-content-between align-items-baseline mb-2"><span class="text-uppercase small fw-semibold">Subtotal</span><span id="cartSubtotal" class="font-serif fs-3 text-forest">$0</span></div><div class="d-grid gap-2"><button type="button" id="demoCheckoutBtn" class="btn-luxury"><span>Proceed to Checkout</span></button><button type="button" id="clearCartBtn" class="btn-luxury btn-luxury-outline btn-sm-luxury"><span>Clear Bag</span></button></div></div></div>
+  </div>
+  <div id="atelierToast" class="atelier-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/image-store.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../assets/js/orders.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../assets/js/account.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

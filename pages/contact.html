@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Maison Sylvan</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/account.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/preloader.css">
+</head>
+<body data-base="../">
+  <script src="../assets/js/preloader.js"></script>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <header id="siteHeader" class="site-header header-solid always-solid">
+    <div class="container container-luxury">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html" class="brand-logo" aria-label="Maison Sylvan Home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-wordmark"><span class="brand-title">Maison Sylvan</span><span class="brand-sub">Haute Parfumerie</span></span>
+        </a>
+
+        <nav class="d-none d-lg-block" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li class="nav-item-wrap"><a href="../index.html" class="nav-link-item">Home</a></li>
+            <li class="nav-item-wrap">
+              <a href="collections.html" class="nav-link-item">Collections <i class="bi bi-chevron-down small"></i></a>
+              <div class="nav-dropdown" role="menu">
+                <a href="collections.html#signature">Signature <span class="drop-note">Architectural</span></a>
+                <a href="collections.html#floral">Floral <span class="drop-note">Petals</span></a>
+                <a href="collections.html#woody">Woody <span class="drop-note">Canopy</span></a>
+                <a href="collections.html#oriental">Oriental <span class="drop-note">Resins</span></a>
+              </div>
+            </li>
+            <li class="nav-item-wrap"><a href="products.html" class="nav-link-item">Fragrances</a></li>
+            <li class="nav-item-wrap"><a href="about.html" class="nav-link-item">Our Story</a></li>
+            <li class="nav-item-wrap"><a href="journal.html" class="nav-link-item">Journal</a></li>
+            <li class="nav-item-wrap"><a href="contact.html" class="nav-link-item active">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="searchOpenBtn" class="header-icon-btn" aria-label="Search fragrances"><i class="bi bi-search"></i></button>
+          <button type="button" class="header-icon-btn d-none d-sm-inline-flex" data-bs-toggle="modal" data-bs-target="#accountDemoModal" aria-label="Atelier Account"><i class="bi bi-person"></i></button>
+          <button type="button" class="header-icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Open shopping bag">
+            <i class="bi bi-bag"></i>
+            <span class="cart-badge js-cart-count">0</span>
+          </button>
+          <button type="button" id="mobileMenuOpen" class="mobile-menu-toggle d-lg-none" aria-label="Open menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="../index.html" class="brand-logo text-white"><span class="brand-mark">S</span><span class="brand-wordmark"><span class="brand-title">Maison Sylvan</span><span class="brand-sub">Haute Parfumerie</span></span></a>
+      <button type="button" id="mobileMenuClose" class="header-icon-btn text-white fs-3" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html">Home <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="collections.html">Collections <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="products.html">Fragrances <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="about.html">Our Story <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="journal.html">Journal <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="contact.html">Contact <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+    </ul>
+    <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary border-opacity-25">
+      <button type="button" id="mobileSearchBtn" class="btn-luxury btn-luxury-light btn-sm-luxury"><i class="bi bi-search"></i><span>Search</span></button>
+      <button type="button" class="btn-luxury btn-luxury-gold btn-sm-luxury" data-bs-toggle="modal" data-bs-target="#accountDemoModal"><i class="bi bi-person"></i><span>Atelier</span></button>
+    </div>
+  </div>
+
+  <div id="searchOverlay" class="search-overlay" aria-hidden="true" role="dialog" aria-label="Search Fragrances">
+    <div class="container container-luxury">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <span class="eyebrow">Atelier Search</span>
+        <button type="button" id="searchCloseBtn" class="header-icon-btn text-white fs-3" aria-label="Close search"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="position-relative mb-5">
+        <input type="search" id="searchOverlayInput" class="search-overlay-input" placeholder="Search by scent, botanical note, or collection..." autocomplete="off">
+      </div>
+      <div id="searchResultsContainer" class="row g-3"></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container container-luxury">
+        <span class="eyebrow mb-3">Private Salons</span>
+        <h1 class="section-title text-white mb-3">Visit &amp; <em>Concierge</em></h1>
+        <p class="text-ivory-muted mb-0" style="max-width: 58ch;">
+          Book an olfactory fitting at our flagship salon or reach our fragrance specialists for bespoke guidance.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad bg-ivory">
+      <div class="container container-luxury">
+        <div class="row g-5">
+          <div class="col-lg-5 reveal-up">
+            <div class="story-image-frame mb-4" style="aspect-ratio: 4/3;">
+              <img src="../assets/images/gallery-interior.jpg" alt="Maison Sylvan Flagship Salon">
+            </div>
+            <h3 class="font-serif fs-2 mb-3">Padua Flagship Salon</h3>
+            <p class="small text-muted mb-3">Via Roma 42, 35122 Padova, Italy<br>Tuesday – Saturday · 10:30 – 19:00</p>
+            <div id="shipping" class="bg-cream p-4 border small">
+              <div class="fw-semibold text-uppercase text-forest mb-2">Atelier Care &amp; Delivery</div>
+              <p class="mb-0 text-muted">All extraits arrive in linen-wrapped cedar presentation boxes, accompanied by a matching discovery vial so you may experience the fragrance on skin before breaking the flacon seal.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal-up">
+            <div class="bg-cream p-4 p-lg-5 border">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="eyebrow">Olfactory Consultation</span>
+                <span class="demo-badge">Demo Form Only</span>
+              </div>
+              <h2 class="section-title mb-4">Write to Our <em>Perfumers</em></h2>
+
+              <form id="contactInquiryForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label small text-uppercase fw-semibold">Full Name</label>
+                    <input type="text" id="contactName" class="form-control newsletter-input" placeholder="Elena Conti" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label small text-uppercase fw-semibold">Email Address</label>
+                    <input type="email" id="contactEmail" class="form-control newsletter-input" placeholder="elena@example.com" required>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactTopic" class="form-label small text-uppercase fw-semibold">Inquiry Subject</label>
+                    <select id="contactTopic" class="form-select newsletter-input">
+                      <option>Private Scent Consultation</option>
+                      <option>Architectural Interior Fragrance</option>
+                      <option>Bespoke Gift Engraving</option>
+                      <option>Press &amp; Editorial</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label small text-uppercase fw-semibold">Message</label>
+                    <textarea id="contactMessage" rows="5" class="form-control newsletter-input" placeholder="Tell us about the woods, florals, or atmosphere you are drawn to..." required></textarea>
+                  </div>
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn-luxury"><span>Send Inquiry</span><i class="bi bi-arrow-right"></i></button>
+                    <p id="contactFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container container-luxury">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a href="../index.html" class="brand-logo text-white mb-3"><span class="brand-mark">S</span><span class="brand-wordmark"><span class="brand-title">Maison Sylvan</span><span class="brand-sub">Haute Parfumerie</span></span></a>
+          <p class="text-ivory-muted small mt-3 mb-4" style="max-width: 34ch;">An independent botanical perfumery uniting wild Mediterranean flora, rare aged woods, and quiet architectural design.</p>
+          <div class="d-flex gap-2">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="Facebook" title="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="YouTube" title="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="products.html">All Fragrances</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <h4 class="footer-heading">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="collections.html#signature">Signature Collection</a></li>
+            <li><a href="collections.html#floral">Floral Collection</a></li>
+            <li><a href="collections.html#woody">Woody Collection</a></li>
+            <li><a href="collections.html#oriental">Oriental Collection</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h4 class="footer-heading">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Private Consultations</a></li>
+            <li><a href="contact.html#shipping">Shipping &amp; Care</a></li>
+            <li><a href="../index.html#newsletter">Private Circle Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0">&copy; 2026 Maison Sylvan. All rights reserved.</p>
+        <p class="mb-0">Frontend Showcase Only — Shopping bag and inquiry forms operate locally for demonstration.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Product Detail Modal, Account Modal & Cart Drawer -->
+  <div class="modal fade luxury-modal" id="productDetailModal" tabindex="-1" aria-labelledby="modalProductTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><div class="modal-body p-0"><div class="row g-0">
+      <div class="col-md-6 bg-cream"><img id="modalProductImg" src="../assets/images/product-oud-essence.jpg" alt="Selected bottle" class="w-100 h-100 object-fit-cover" style="min-height: 360px;"></div>
+      <div class="col-md-6 p-4 p-lg-5 d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex justify-content-between align-items-start mb-2"><span id="modalProductCollection" class="small text-uppercase text-muted">Collection</span><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <h3 id="modalProductTitle" class="font-serif display-6 mb-1">Product</h3>
+          <p id="modalProductCategory" class="small text-uppercase text-gold fw-semibold mb-3">Category</p>
+          <p id="modalProductStory" class="small text-muted mb-4"></p>
+          <div class="border-top border-bottom py-3 mb-4 small">
+            <div class="mb-2"><strong class="text-uppercase">Top:</strong> <span id="modalNoteTop"></span></div>
+            <div class="mb-2"><strong class="text-uppercase">Heart:</strong> <span id="modalNoteHeart"></span></div>
+            <div><strong class="text-uppercase">Base:</strong> <span id="modalNoteBase"></span></div>
+          </div>
+          <div class="mb-4"><span class="d-block small text-uppercase text-muted mb-2">Flacon Size</span><div class="d-flex gap-2"><button type="button" class="size-option-btn js-modal-size active" data-size="50ml">50 ml</button><button type="button" class="size-option-btn js-modal-size" data-size="100ml">100 ml</button></div></div>
+        </div>
+        <div class="d-flex align-items-center justify-content-between gap-3"><span id="modalProductPrice" class="font-serif fs-2 text-forest">$245</span><button type="button" id="modalAddToCartBtn" class="btn-luxury flex-grow-1" data-product-id="" data-size="50ml"><span>Add to Bag</span></button></div>
+      </div>
+    </div></div></div></div>
+  </div>
+
+  <div class="modal fade luxury-modal" id="accountDemoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content p-4">
+      <div class="modal-header border-0 px-0 pt-0"><div><span class="demo-badge mb-2">Demo Preview Only</span><h4 class="font-serif fs-2 mb-0">Atelier Member Profile</h4></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body px-0 pb-0"><p class="small text-muted mb-3">Client profiles and checkout are simulated locally in this frontend showcase.</p><a href="products.html" class="btn-luxury w-100"><span>Browse All Fragrances</span></a></div>
+    </div></div>
+  </div>
+
+  <div class="offcanvas offcanvas-end luxury-offcanvas" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+    <div class="offcanvas-header border-bottom py-3 px-4"><div><h4 class="offcanvas-title font-serif fs-3 mb-0" id="cartDrawerLabel">Shopping Bag</h4><span class="cart-header-eyebrow">Your Fragrance Collection</span></div><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+    <div class="offcanvas-body px-4 d-flex flex-column justify-content-between">
+      <div id="cartItemsContainer"></div>
+      <div id="cartDrawerFooter" class="pt-3 border-top mt-3 d-none">
+        <div class="d-flex justify-content-between align-items-baseline mb-2"><span class="text-uppercase small fw-semibold">Subtotal</span><span id="cartSubtotal" class="font-serif fs-3 text-forest">$0</span></div>
+        <div id="demoCheckoutNotice" class="small text-muted mb-3">Pay via GPay, Credit/Debit Card, or Visa Card.</div>
+        <div class="d-grid gap-2"><button type="button" id="demoCheckoutBtn" class="btn-luxury"><span>Proceed to Order &amp; Payment</span></button><button type="button" id="clearCartBtn" class="btn-luxury btn-luxury-outline btn-sm-luxury"><span>Clear Bag</span></button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Toggle -->
+  <div class="chat-toggle" onclick="toggleChat()" role="button" tabindex="0" aria-label="Open GREP-T Chat" aria-controls="chatWidget" aria-expanded="false">
+    <i class="fas fa-comments" aria-hidden="true"></i>
+    <span>How can we help?</span>
+  </div>
+
+  <!-- Chat Widget -->
+  <div class="chat-widget" id="chatWidget" role="dialog" aria-modal="false" aria-label="GREP-T Support Chat" style="display: none;">
+    <div class="chat-header">
+      <img src="../assets/logo.png" alt="GREP-T Logo" loading="eager" decoding="async">
+      <div class="stl">
+        <strong>GREP-T</strong>
+        <div class="online-status">Online <span class="dot" aria-hidden="true"></span></div>
+      </div>
+      <button type="button" onclick="toggleChat()" aria-label="Close chat">×</button>
+    </div>
+
+    <div class="chat-body">
+      <div class="message-time" id="currentTime"></div>
+
+      <div class="message-bubble">
+        <img src="../assets/logo.png" alt="GREP-T Logo" loading="eager" decoding="async">
+        <p class="pcl">Hi there 👋 How can we help you?</p>
+      </div>
+
+      <p class="connect-title">Connect with us:</p>
+
+      <div class="chat-actions">
+        <a href="tel:+916238202539" title="Call" aria-label="Call GREP-T">
+          <i class="fas fa-phone" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://wa.me/916238202539" title="WhatsApp"
+           target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Vegilsoftdrinks2023@gmail.com"
+           title="Email" target="_blank" rel="noopener noreferrer" aria-label="Email">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div id="atelierToast" class="atelier-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/image-store.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../assets/js/orders.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../assets/js/account.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

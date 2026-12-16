@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Sylvan — Botanical Haute Parfumerie</title>
+  <meta name="description" content="Discover Maison Sylvan, an editorial botanical perfumery crafting rare extraits de parfum from aged woods, wild resins, and hand-harvested florals.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Google Fonts: Cormorant Garamond & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5, Bootstrap Icons & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <!-- Maison Sylvan Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="assets/css/account.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/preloader.css">
+</head>
+<body data-base="">
+  <script src="assets/js/preloader.js"></script>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- A. Header & Navigation -->
+  <header id="siteHeader" class="site-header">
+    <div class="container container-luxury">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="index.html" class="brand-logo" aria-label="Maison Sylvan Home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-wordmark">
+            <span class="brand-title">Maison Sylvan</span>
+            <span class="brand-sub">Haute Parfumerie</span>
+          </span>
+        </a>
+
+        <nav class="d-none d-lg-block" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li class="nav-item-wrap"><a href="index.html" class="nav-link-item active">Home</a></li>
+            <li class="nav-item-wrap">
+              <a href="pages/collections.html" class="nav-link-item">
+                Collections <i class="bi bi-chevron-down small"></i>
+              </a>
+              <div class="nav-dropdown" role="menu">
+                <a href="pages/collections.html#signature">Signature <span class="drop-note">Architectural</span></a>
+                <a href="pages/collections.html#floral">Floral <span class="drop-note">Petals</span></a>
+                <a href="pages/collections.html#woody">Woody <span class="drop-note">Canopy</span></a>
+                <a href="pages/collections.html#oriental">Oriental <span class="drop-note">Resins</span></a>
+              </div>
+            </li>
+            <li class="nav-item-wrap"><a href="pages/products.html" class="nav-link-item">Fragrances</a></li>
+            <li class="nav-item-wrap"><a href="pages/about.html" class="nav-link-item">Our Story</a></li>
+            <li class="nav-item-wrap"><a href="pages/journal.html" class="nav-link-item">Journal</a></li>
+            <li class="nav-item-wrap"><a href="pages/contact.html" class="nav-link-item">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="searchOpenBtn" class="header-icon-btn" aria-label="Search fragrances">
+            <i class="bi bi-search"></i>
+          </button>
+          <button type="button" class="header-icon-btn d-none d-sm-inline-flex" data-bs-toggle="modal" data-bs-target="#accountDemoModal" aria-label="Atelier Account">
+            <i class="bi bi-person"></i>
+          </button>
+          <button type="button" class="header-icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Open shopping bag">
+            <i class="bi bi-bag"></i>
+            <span class="cart-badge js-cart-count">0</span>
+          </button>
+          <button type="button" id="mobileMenuOpen" class="mobile-menu-toggle d-lg-none" aria-label="Open menu" aria-expanded="false">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="brand-logo text-white">
+        <span class="brand-mark">S</span>
+        <span class="brand-wordmark">
+          <span class="brand-title">Maison Sylvan</span>
+          <span class="brand-sub">Haute Parfumerie</span>
+        </span>
+      </a>
+      <button type="button" id="mobileMenuClose" class="header-icon-btn text-white fs-3" aria-label="Close menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="pages/collections.html">Collections <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="pages/products.html">Fragrances <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="pages/about.html">Our Story <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="pages/journal.html">Journal <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+      <li><a href="pages/contact.html">Contact <i class="bi bi-arrow-right fs-5 text-gold"></i></a></li>
+    </ul>
+
+    <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary border-opacity-25">
+      <button type="button" id="mobileSearchBtn" class="btn-luxury btn-luxury-light btn-sm-luxury">
+        <i class="bi bi-search"></i><span>Search Archive</span>
+      </button>
+      <button type="button" class="btn-luxury btn-luxury-gold btn-sm-luxury" data-bs-toggle="modal" data-bs-target="#accountDemoModal">
+        <i class="bi bi-person"></i><span>Atelier</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="searchOverlay" class="search-overlay" aria-hidden="true" role="dialog" aria-label="Search Fragrances">
+    <div class="container container-luxury">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <span class="eyebrow">Atelier Search</span>
+        <button type="button" id="searchCloseBtn" class="header-icon-btn text-white fs-3" aria-label="Close search">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="position-relative mb-5">
+        <input type="search" id="searchOverlayInput" class="search-overlay-input" placeholder="Search by scent, botanical note, or collection..." autocomplete="off">
+      </div>
+      <div id="searchResultsContainer" class="row g-3"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- B. Scroll-Controlled 6-Stage Fragrance Storytelling Hero Section -->
+    <section class="hero-section" id="heroSection" aria-label="Hero">
+      <!-- Stage 01 Tropical Video Layer + Per-Fragrance Atmospheric Backdrops -->
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/images/preloader-tropical.jpg"
+          alt="Lush tropical botanical foliage dappled with warm sunlight"
+          class="hero-bg-img hero-poster-fallback"
+          id="heroPosterFallback"
+        >
+        <video
+          id="heroVideo"
+          class="hero-video"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="auto"
+          disablepictureinpicture
+          aria-hidden="true"
+          poster="assets/images/preloader-tropical.jpg"
+          data-v="assets/videos/preloader-tropical-mobile.mp4"
+          data-o="assets/videos/preloader-tropical-desktop.mp4"
+          data-poster-v="assets/images/preloader-tropical-mobile.jpg"
+          data-poster-o="assets/images/preloader-tropical.jpg"
+          data-video-enabled="true"
+        ></video>
+        <canvas
+          id="heroSequenceCanvas"
+          class="hero-canvas"
+          data-frame-primary="assets/images/preloader-tropical.jpg"
+          data-frame-mid="assets/images/showcase-immersive.jpg"
+          data-frame-close="assets/images/preloader-tropical-mobile.jpg"
+          aria-hidden="true"
+        ></canvas>
+      </div>
+
+      <!-- Dynamic Fragrance Atmospheric Layers (Crossfade by Stage) -->
+      <div class="hero-stage-backgrounds" aria-hidden="true">
+        <div class="hero-bg-layer hero-bg--oud"></div>
+        <div class="hero-bg-layer hero-bg--floral"></div>
+        <div class="hero-bg-layer hero-bg--amber"></div>
+        <div class="hero-bg-layer hero-bg--midnight"></div>
+        <div class="hero-bg-layer hero-bg--collection"></div>
+      </div>
+
+      <div class="hero-video-vignette" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+
+      <!-- Floating Atmospheric Botanical & Golden Dust Sparks -->
+      <div class="hero-spark-particles" aria-hidden="true">
+        <span class="hero-spark hero-spark--1"></span>
+        <span class="hero-spark hero-spark--2"></span>
+        <span class="hero-spark hero-spark--3"></span>
+        <span class="hero-spark hero-spark--4"></span>
+        <span class="hero-spark hero-spark--5"></span>
+        <span class="hero-spark hero-spark--6"></span>
+      </div>
+
+      <!-- 6-Stage Continuous Scroll-Driven Storytelling Viewport -->
+      <div class="hero-stages-viewport" id="heroStagesViewport">
+
+        <!-- STAGE 01: BRAND INTRODUCTION -->
+        <article class="hero-stage hero-stage--intro is-active" data-stage="0" aria-label="Brand Introduction">
+          <div class="container container-luxury h-100 d-flex align-items-center justify-content-center">
+            <div class="hero-intro-panel text-center">
+              <span class="eyebrow justify-content-center mb-3 hero-intro-eyebrow">01 &middot; Maison Sylvan Atelier</span>
+              <h1 class="hero-title hero-intro-title" aria-label="THE ART OF FRAGRANCE">
+                <span class="hero-word-wrap"><span class="hero-word">THE</span></span>
+                <span class="hero-word-wrap"><span class="hero-word">ART</span></span>
+                <span class="hero-word-wrap"><span class="hero-word">OF</span></span><br>
+                <span class="hero-word-wrap"><span class="hero-word"><em>FRAGRANCE</em></span></span>
+              </h1>
+              <p class="hero-subtitle hero-intro-subtitle mx-auto">
+                Discover a world of extraordinary scents.
+              </p>
+              <div class="hero-intro-actions d-flex flex-wrap justify-content-center gap-3">
+                <a href="#featured-collections" class="btn-luxury btn-luxury-gold">
+                  <span>EXPLORE THE COLLECTION</span>
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="#brand-story" class="btn-luxury btn-luxury-light">
+                  <span>SCROLL THE STORY</span>
+                  <i class="bi bi-arrow-down"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STAGE 02: FIRST PERFUME — OUD ESSENCE -->
+        <article class="hero-stage hero-stage--product hero-stage--oud" data-stage="1" aria-label="Oud Essence">
+          <div class="container container-luxury h-100 d-flex align-items-center">
+            <div class="row align-items-center g-4 g-lg-5 w-100">
+              <div class="col-lg-6 order-2 order-lg-1 hero-stage-copy">
+                <span class="eyebrow mb-2">02 &middot; First Creation</span>
+                <span class="hero-stage-category">Oud Collection &middot; Extrait de Parfum</span>
+                <h2 class="hero-stage-name">Oud Essence</h2>
+                <p class="hero-stage-desc">
+                  Smoked agarwood wrapped in Calabrian bergamot and golden labdanum resin—macerated in dark oak casks for eighteen months.
+                </p>
+                <div class="hero-stage-meta">
+                  <span class="hero-stage-price">$245 <em>&middot; 50ml Extrait</em></span>
+                  <div class="hero-stage-actions">
+                    <button type="button" class="btn-luxury btn-luxury-gold js-add-to-cart" data-product-id="oud-essence" data-size="50ml">
+                      <span>Add to Bag</span>
+                    </button>
+                    <button type="button" class="btn-luxury btn-luxury-light js-view-product" data-product-id="oud-essence">
+                      <span>Quick View</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6 order-1 order-lg-2 hero-stage-media">
+                <div class="hero-bottle-stage">
+                  <div class="hero-bottle-glow" aria-hidden="true"></div>
+                  <div class="hero-fragrance-mist" aria-hidden="true"></div>
+                  <div class="hero-bottle-showcase">
+                    <div class="hero-bottle-frame">
+                      <img src="assets/images/product-oud-essence.jpg" alt="Oud Essence emerald crystal perfume flacon" class="hero-bottle-img">
+                      <div class="hero-glass-reflection" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STAGE 03: SECOND PERFUME — VELVET ROSE (Mirrored Split & Soft Cream Light) -->
+        <article class="hero-stage hero-stage--product hero-stage--floral" data-stage="2" aria-label="Velvet Rose">
+          <div class="container container-luxury h-100 d-flex align-items-center">
+            <div class="row align-items-center g-4 g-lg-5 w-100">
+              <div class="col-lg-6 order-1 hero-stage-media">
+                <div class="hero-bottle-stage">
+                  <div class="hero-bottle-glow" aria-hidden="true"></div>
+                  <div class="hero-fragrance-mist" aria-hidden="true"></div>
+                  <div class="hero-bottle-showcase">
+                    <div class="hero-bottle-frame">
+                      <img src="assets/images/collection-floral.jpg" alt="Velvet Rose blush glass perfume bottle with Damask petals" class="hero-bottle-img" loading="lazy">
+                      <div class="hero-glass-reflection" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6 order-2 hero-stage-copy">
+                <span class="eyebrow mb-2">03 &middot; Second Creation</span>
+                <span class="hero-stage-category">Floral Collection &middot; Eau de Parfum</span>
+                <h2 class="hero-stage-name">Velvet Rose</h2>
+                <p class="hero-stage-desc">
+                  Centifolia rose petals harvested before sunrise, layered with crushed pink peppercorn and warm cashmere musk.
+                </p>
+                <div class="hero-stage-meta">
+                  <span class="hero-stage-price">$215 <em>&middot; 50ml EDP</em></span>
+                  <div class="hero-stage-actions">
+                    <button type="button" class="btn-luxury js-add-to-cart" data-product-id="velvet-rose" data-size="50ml">
+                      <span>Add to Bag</span>
+                    </button>
+                    <button type="button" class="btn-luxury btn-luxury-outline js-view-product" data-product-id="velvet-rose">
+                      <span>Quick View</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STAGE 04: THIRD PERFUME — AMBER WOODS -->
+        <article class="hero-stage hero-stage--product hero-stage--amber" data-stage="3" aria-label="Amber Woods">
+          <div class="container container-luxury h-100 d-flex align-items-center">
+            <div class="row align-items-center g-4 g-lg-5 w-100">
+              <div class="col-lg-6 order-2 order-lg-1 hero-stage-copy">
+                <span class="eyebrow mb-2">04 &middot; Third Creation</span>
+                <span class="hero-stage-category">Amber Collection &middot; Eau de Parfum</span>
+                <h2 class="hero-stage-name">Amber Woods</h2>
+                <p class="hero-stage-desc">
+                  Sun-heated Atlas cedarwood softened by spiced green cardamom, molten amber resin, and roasted tonka bean.
+                </p>
+                <div class="hero-stage-meta">
+                  <span class="hero-stage-price">$230 <em>&middot; 50ml EDP</em></span>
+                  <div class="hero-stage-actions">
+                    <button type="button" class="btn-luxury btn-luxury-gold js-add-to-cart" data-product-id="amber-woods" data-size="50ml">
+                      <span>Add to Bag</span>
+                    </button>
+                    <button type="button" class="btn-luxury btn-luxury-light js-view-product" data-product-id="amber-woods">
+                      <span>Quick View</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6 order-1 order-lg-2 hero-stage-media">
+                <div class="hero-bottle-stage">
+                  <div class="hero-bottle-glow" aria-hidden="true"></div>
+                  <div class="hero-fragrance-mist" aria-hidden="true"></div>
+                  <div class="hero-bottle-showcase">
+                    <div class="hero-bottle-frame">
+                      <img src="assets/images/product-amber-woods.jpg" alt="Amber Woods cognac amber glass perfume bottle in golden sunlight" class="hero-bottle-img" loading="lazy">
+                      <div class="hero-glass-reflection" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STAGE 05: FOURTH PERFUME — MIDNIGHT BLOOM -->
+        <article class="hero-stage hero-stage--product hero-stage--midnight" data-stage="4" aria-label="Midnight Bloom">
+          <div class="container container-luxury h-100 d-flex align-items-center">
+            <div class="row align-items-center g-4 g-lg-5 w-100">
+              <div class="col-lg-6 order-1 hero-stage-media">
+                <div class="hero-bottle-stage">
+                  <div class="hero-bottle-glow" aria-hidden="true"></div>
+                  <div class="hero-fragrance-mist" aria-hidden="true"></div>
+                  <div class="hero-bottle-showcase">
+                    <div class="hero-bottle-frame">
+                      <img src="assets/images/product-midnight-bloom.jpg" alt="Midnight Bloom dark nocturnal glass perfume bottle" class="hero-bottle-img" loading="lazy">
+                      <div class="hero-glass-reflection" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6 order-2 hero-stage-copy">
+                <span class="eyebrow mb-2">05 &middot; Fourth Creation</span>
+                <span class="hero-stage-category">Signature Collection &middot; Extrait de Parfum</span>
+                <h2 class="hero-stage-name">Midnight Bloom</h2>
+                <p class="hero-stage-desc">
+                  Nocturnal jasmine and rare black orchid steeped in dark Madagascar vanilla, black plum, and velvet patchouli.
+                </p>
+                <div class="hero-stage-meta">
+                  <span class="hero-stage-price">$260 <em>&middot; 50ml Extrait</em></span>
+                  <div class="hero-stage-actions">
+                    <button type="button" class="btn-luxury btn-luxury-gold js-add-to-cart" data-product-id="midnight-bloom" data-size="50ml">
+                      <span>Add to Bag</span>
+                    </button>
+                    <button type="button" class="btn-luxury btn-luxury-light js-view-product" data-product-id="midnight-bloom">
+                      <span>Quick View</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STAGE 06: COMPLETE COLLECTION ARRANGEMENT -->
+        <article class="hero-stage hero-stage--collection" data-stage="5" aria-label="Complete Signature Collection">
+          <div class="container container-luxury h-100 d-flex flex-column justify-content-center">
+            <div class="text-center mb-4 hero-collection-header">
+              <span class="eyebrow justify-content-center mb-2">06 &middot; The Complete Quartet</span>
+              <h2 class="hero-stage-name mb-2">The Maison Sylvan <em>Collection</em></h2>
+              <p class="hero-stage-desc mx-auto mb-0">
+                Four distinct botanical signatures composed to linger seamlessly from dawn light to midnight shadow.
+              </p>
+            </div>
+
+            <div class="row g-3 g-md-4 justify-content-center hero-quartet-grid">
+              <div class="col-6 col-md-3">
+                <button type="button" class="hero-quartet-card js-view-product" data-product-id="oud-essence" aria-label="Inspect Oud Essence">
+                  <div class="hero-quartet-media">
+                    <img src="assets/images/product-oud-essence.jpg" alt="Oud Essence bottle" loading="lazy">
+                  </div>
+                  <span class="hero-quartet-cat">Oud Collection</span>
+                  <span class="hero-quartet-name">Oud Essence</span>
+                  <span class="hero-quartet-price">$245</span>
+                </button>
+              </div>
+              <div class="col-6 col-md-3">
+                <button type="button" class="hero-quartet-card js-view-product" data-product-id="velvet-rose" aria-label="Inspect Velvet Rose">
+                  <div class="hero-quartet-media">
+                    <img src="assets/images/collection-floral.jpg" alt="Velvet Rose bottle" loading="lazy">
+                  </div>
+                  <span class="hero-quartet-cat">Floral Collection</span>
+                  <span class="hero-quartet-name">Velvet Rose</span>
+                  <span class="hero-quartet-price">$215</span>
+                </button>
+              </div>
+              <div class="col-6 col-md-3">
+                <button type="button" class="hero-quartet-card js-view-product" data-product-id="amber-woods" aria-label="Inspect Amber Woods">
+                  <div class="hero-quartet-media">
+                    <img src="assets/images/product-amber-woods.jpg" alt="Amber Woods bottle" loading="lazy">
+                  </div>
+                  <span class="hero-quartet-cat">Amber Collection</span>
+                  <span class="hero-quartet-name">Amber Woods</span>
+                  <span class="hero-quartet-price">$230</span>
+                </button>
+              </div>
+              <div class="col-6 col-md-3">
+                <button type="button" class="hero-quartet-card js-view-product" data-product-id="midnight-bloom" aria-label="Inspect Midnight Bloom">
+                  <div class="hero-quartet-media">
+                    <img src="assets/images/product-midnight-bloom.jpg" alt="Midnight Bloom bottle" loading="lazy">
+                  </div>
+                  <span class="hero-quartet-cat">Signature Collection</span>
+                  <span class="hero-quartet-name">Midnight Bloom</span>
+                  <span class="hero-quartet-price">$260</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="text-center mt-4 pt-1 hero-collection-cta">
+              <a href="#featured-products" class="btn-luxury btn-luxury-gold">
+                <span>EXPLORE THE COLLECTION</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Persistent Bottom Scroll Storytelling HUD (Desktop & Tablet) -->
+      <div class="hero-story-hud" id="heroStoryHud">
+        <div class="container container-luxury">
+          <div class="hero-hud-row">
+            <div class="hero-hud-counter" aria-live="polite">
+              <span id="heroStageNum" class="hero-counter-num">01</span>
+              <span class="hero-counter-sep">/</span>
+              <span class="hero-counter-total">06</span>
+              <span id="heroStageLabel" class="hero-counter-label d-none d-sm-inline">The Art of Fragrance</span>
+            </div>
+
+            <div class="hero-hud-progress-wrap" aria-hidden="true">
+              <div class="hero-hud-progress-track">
+                <div class="hero-hud-progress-fill" id="heroStoryProgress"></div>
+              </div>
+            </div>
+
+            <div class="hero-hud-controls">
+              <div class="hero-nav-dots" role="tablist" aria-label="Hero storytelling stages">
+                <button type="button" class="hero-nav-dot is-active" data-stage-jump="0" aria-label="Stage 1: The Art of Fragrance" aria-selected="true"></button>
+                <button type="button" class="hero-nav-dot" data-stage-jump="1" aria-label="Stage 2: Oud Essence" aria-selected="false"></button>
+                <button type="button" class="hero-nav-dot" data-stage-jump="2" aria-label="Stage 3: Velvet Rose" aria-selected="false"></button>
+                <button type="button" class="hero-nav-dot" data-stage-jump="3" aria-label="Stage 4: Amber Woods" aria-selected="false"></button>
+                <button type="button" class="hero-nav-dot" data-stage-jump="4" aria-label="Stage 5: Midnight Bloom" aria-selected="false"></button>
+                <button type="button" class="hero-nav-dot" data-stage-jump="5" aria-label="Stage 6: Complete Collection" aria-selected="false"></button>
+              </div>
+
+              <button
+                type="button"
+                id="heroPlayPauseBtn"
+                class="hero-media-control"
+                aria-label="Pause background film"
+                aria-pressed="false"
+              >
+                <i class="bi bi-pause-fill" aria-hidden="true"></i>
+                <span class="hero-control-label d-none d-md-inline">Pause</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Brand Story (Split-Screen Editorial Layout) -->
+    <section id="brand-story" class="section-pad bg-ivory">
+      <div class="container container-luxury">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal-up">
+            <div class="story-image-frame">
+              <img src="assets/images/brand-story.jpg" alt="Botanical apothecary flacons, raw cedarwood, cardamom, and rose petals on travertine" loading="lazy">
+              <div class="story-caption-badge">
+                Atelier Archive · Macerated in Small Batches
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal-up">
+            <span class="eyebrow mb-3">Our Heritage</span>
+            <h2 class="section-title">Crafted Where <em>Wild Nature</em> Meets Silence</h2>
+            <p class="section-lead mb-3">
+              Maison Sylvan composes fragrance as living atmosphere. Working alongside independent distillers across Calabria, Grasse, and Padua, we source raw botanical resins, bark, and cold-pressed citrus at peak harvest.
+            </p>
+            <p class="section-lead mb-0">
+              Each extrait rests undisturbed in cool stone vaults for eighteen months, allowing sharp green essences to marry into luminous, long-wearing trails on skin.
+            </p>
+
+            <div class="story-pillars">
+              <div>
+                <div class="story-pillar-value">18 Mo</div>
+                <div class="story-pillar-label">Vault Maceration</div>
+              </div>
+              <div>
+                <div class="story-pillar-value">32%</div>
+                <div class="story-pillar-label">Extrait Oil Purity</div>
+              </div>
+              <div>
+                <div class="story-pillar-value">100%</div>
+                <div class="story-pillar-label">Botanical Origin</div>
+              </div>
+            </div>
+
+            <a href="pages/about.html" class="btn-luxury">
+              <span>Discover Our Story</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Featured Collections -->
+    <section id="featured-collections" class="section-pad bg-cream">
+      <div class="container container-luxury">
+        <div class="row align-items-end mb-5 reveal-up">
+          <div class="col-lg-7">
+            <span class="eyebrow mb-3">Curated Lines</span>
+            <h2 class="section-title mb-0">Featured <em>Collections</em></h2>
+          </div>
+          <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+            <a href="pages/collections.html" class="link-arrow">
+              <span>Explore All Collections</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4 stagger-grid">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="collection-card">
+              <div class="collection-media">
+                <img src="assets/images/collection-signature.jpg" alt="Signature Collection faceted crystal perfume bottle" loading="lazy">
+                <span class="collection-index">01</span>
+              </div>
+              <div class="collection-body">
+                <h3 class="collection-title">Signature Collection</h3>
+                <p class="collection-desc">Architectural compositions balancing warm resin, rare woods, and sunlit citrus.</p>
+                <a href="pages/products.html?collection=Signature%20Collection" class="link-arrow">
+                  <span>Explore</span> <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="collection-card">
+              <div class="collection-media">
+                <img src="assets/images/collection-floral.jpg" alt="Floral Collection perfume flacon with Damask rose petals" loading="lazy">
+                <span class="collection-index">02</span>
+              </div>
+              <div class="collection-body">
+                <h3 class="collection-title">Floral Collection</h3>
+                <p class="collection-desc">Velvet Damask rose, nocturnal jasmine, and Florentine orris gathered at dawn.</p>
+                <a href="pages/products.html?collection=Floral%20Collection" class="link-arrow">
+                  <span>Explore</span> <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="collection-card">
+              <div class="collection-media">
+                <img src="assets/images/collection-woody.jpg" alt="Woody Collection smoked glass bottle on cedar bark" loading="lazy">
+                <span class="collection-index">03</span>
+              </div>
+              <div class="collection-body">
+                <h3 class="collection-title">Woody Collection</h3>
+                <p class="collection-desc">Deep forest canopy accords of smoked agarwood, Atlas cedar, and damp oakmoss.</p>
+                <a href="pages/products.html?collection=Woody%20Collection" class="link-arrow">
+                  <span>Explore</span> <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="collection-card">
+              <div class="collection-media">
+                <img src="assets/images/collection-oriental.jpg" alt="Oriental Collection amber bottle with frankincense resin" loading="lazy">
+                <span class="collection-index">04</span>
+              </div>
+              <div class="collection-body">
+                <h3 class="collection-title">Oriental Collection</h3>
+                <p class="collection-desc">Opulent evening elixirs crafted from Kashmiri saffron, myrrh, and golden labdanum.</p>
+                <a href="pages/products.html?collection=Oriental%20Collection" class="link-arrow">
+                  <span>Explore</span> <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Featured Products -->
+    <section id="featured-products" class="section-pad bg-ivory">
+      <div class="container container-luxury">
+        <div class="row align-items-end mb-4 pb-2 reveal-up">
+          <div class="col-lg-7">
+            <span class="eyebrow mb-3">FEATURED FRAGRANCES</span>
+            <h2 class="section-title mb-3">Discover Our <em>Signature Collection</em></h2>
+            <p class="featured-intro-copy mb-0">
+              Explore an exclusive collection of captivating fragrances, thoughtfully created to leave a lasting impression.
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
+            <a href="pages/products.html" class="btn-luxury btn-luxury-outline">
+              <span>View All Fragrances</span>
+              <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="featured-controls-bar mb-4 pb-1 reveal-up">
+          <div id="featuredFilterPills" class="featured-filter-pills" role="tablist" aria-label="Filter Featured Fragrances">
+            <button type="button" class="featured-filter-pill active" data-filter="All" role="tab" aria-selected="true">All Fragrances</button>
+          </div>
+          <div class="featured-sort-wrap">
+            <span id="featuredCountLabel" class="featured-count-label">Showing 8 of 8 Fragrances</span>
+            <label for="featuredSortSelect" class="visually-hidden">Sort Featured Fragrances</label>
+            <select id="featuredSortSelect" class="form-select featured-sort-select" aria-label="Sort Featured Fragrances">
+              <option value="featured">Curated Collection</option>
+              <option value="newest">Newest Releases</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="featuredProductsGrid" class="row g-3 g-md-4 featured-stagger-grid"></div>
+
+        <div class="text-center mt-5 pt-2 reveal-up">
+          <a href="pages/products.html" class="btn-luxury">
+            <span>View All Fragrances</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Immersive Fragrance Showcase (Full-Width Parallax Storytelling) -->
+    <section class="immersive-showcase section-pad" aria-label="Immersive Fragrance Showcase">
+      <div class="immersive-bg-wrap">
+        <img src="assets/images/showcase-immersive.jpg" alt="Monumental luxury fragrance bottle emerging from deep forest shadow in warm gold light" class="immersive-bg-img" loading="lazy">
+      </div>
+      <div class="immersive-overlay" aria-hidden="true"></div>
+
+      <div class="container container-luxury immersive-content">
+        <div class="row align-items-center">
+          <div class="col-lg-6 reveal-up">
+            <div class="immersive-card">
+              <span class="eyebrow mb-3">Extrait Spotlight</span>
+              <h2 class="section-title text-white">Oud Essence, <em>Reserve N° 01</em></h2>
+              <p class="text-ivory-muted mb-4">
+                Distilled from sustainably aged heartwood and veiled in Calabrian bergamot, Reserve N° 01 unfolds like warm golden light piercing a quiet evergreen canopy.
+              </p>
+
+              <div class="mb-4">
+                <div class="note-pyramid-item">
+                  <div class="note-tier">Top Notes</div>
+                  <div class="note-ingredients">Calabrian Bergamot · Black Cardamom</div>
+                </div>
+                <div class="note-pyramid-item">
+                  <div class="note-tier">Heart Notes</div>
+                  <div class="note-ingredients">Smoked Agarwood · Dry Atlas Cedar</div>
+                </div>
+                <div class="note-pyramid-item">
+                  <div class="note-tier">Base Notes</div>
+                  <div class="note-ingredients">Black Amber · Sacred Labdanum</div>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-3">
+                <button type="button" class="btn-luxury btn-luxury-gold js-view-product" data-product-id="oud-essence">
+                  <span>Inspect Notes</span>
+                </button>
+                <button type="button" class="btn-luxury btn-luxury-light js-add-to-cart" data-product-id="oud-essence" data-size="50ml">
+                  <span>Add 50ml — $245</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Fragrance Discovery Experience -->
+    <section id="fragrance-discovery" class="section-pad bg-ivory">
+      <div class="container container-luxury">
+        <div class="text-center mx-auto mb-5 reveal-up" style="max-width: 680px;">
+          <span class="eyebrow mb-3">Olfactory Compass</span>
+          <h2 class="section-title">Fragrance <em>Discovery</em></h2>
+          <p class="section-lead mx-auto">
+            Select an olfactory family below to explore compositions attuned to your mood, season, and architectural space.
+          </p>
+        </div>
+
+        <div class="discovery-filter-bar reveal-up" role="group" aria-label="Filter fragrances by olfactory family">
+          <button type="button" class="discovery-pill js-discovery-pill active" data-category="Floral" aria-pressed="true">Floral</button>
+          <button type="button" class="discovery-pill js-discovery-pill" data-category="Woody" aria-pressed="false">Woody</button>
+          <button type="button" class="discovery-pill js-discovery-pill" data-category="Fresh" aria-pressed="false">Fresh</button>
+          <button type="button" class="discovery-pill js-discovery-pill" data-category="Oriental" aria-pressed="false">Oriental</button>
+          <button type="button" class="discovery-pill js-discovery-pill" data-category="Warm and Spicy" aria-pressed="false">Warm and Spicy</button>
+          <button type="button" class="discovery-pill js-discovery-pill" data-category="All" aria-pressed="false">View Archive</button>
+        </div>
+
+        <div class="discovery-mood-banner reveal-up">
+          <div>
+            <h3 id="discoveryMoodTitle" class="font-serif fs-3 mb-1">Botanical Petals &amp; Velvet Light</h3>
+            <p id="discoveryMoodCopy" class="small text-muted mb-0">Luminous blooms harvested at dawn—balancing delicate Centifolia rose and Florentine orris with soft woods.</p>
+          </div>
+          <a href="pages/products.html" class="link-arrow">
+            <span>Full Catalog</span> <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <div id="discoveryGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- H. Lifestyle Gallery (Horizontal Scrolling Showcase) -->
+    <section class="gallery-section section-pad" aria-label="Lifestyle Gallery">
+      <div class="container container-luxury">
+        <div class="row align-items-end mb-5 reveal-up">
+          <div class="col-md-8">
+            <span class="eyebrow mb-3">Visual Chronicle</span>
+            <h2 class="section-title text-white mb-0">Inside the <em>Atelier</em></h2>
+          </div>
+          <div class="col-md-4 d-flex justify-content-md-end gap-2 mt-3 mt-md-0">
+            <button type="button" id="galleryPrevBtn" class="gallery-nav-btn" aria-label="Scroll gallery left">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+            <button type="button" id="galleryNextBtn" class="gallery-nav-btn" aria-label="Scroll gallery right">
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="galleryViewport" class="gallery-track-viewport">
+          <div class="gallery-track">
+            <article class="gallery-slide">
+              <div class="gallery-frame">
+                <img src="assets/images/gallery-interior.jpg" alt="Maison Sylvan perfumery salon with travertine plinths and deep forest green walls" loading="lazy">
+              </div>
+              <div class="gallery-caption">
+                <h4>The Padua Salon</h4>
+                <span>Interiors</span>
+              </div>
+            </article>
+
+            <article class="gallery-slide">
+              <div class="gallery-frame">
+                <img src="assets/images/gallery-botanicals.jpg" alt="Raw cedar shavings, dried bergamot, saffron threads, and jasmine buds" loading="lazy">
+              </div>
+              <div class="gallery-caption">
+                <h4>Raw Botanicals</h4>
+                <span>Ingredients</span>
+              </div>
+            </article>
+
+            <article class="gallery-slide">
+              <div class="gallery-frame">
+                <img src="assets/images/gallery-craft.jpg" alt="Perfumer holding a crystal flacon over wooden organ shelves" loading="lazy">
+              </div>
+              <div class="gallery-caption">
+                <h4>The Perfumer’s Organ</h4>
+                <span>Craftsmanship</span>
+              </div>
+            </article>
+
+            <article class="gallery-slide">
+              <div class="gallery-frame">
+                <img src="assets/images/brand-story.jpg" alt="Amber apothecary bottles and brass pipette on warm travertine" loading="lazy">
+              </div>
+              <div class="gallery-caption">
+                <h4>Vault Maceration</h4>
+                <span>Heritage</span>
+              </div>
+            </article>
+
+            <article class="gallery-slide">
+              <div class="gallery-frame">
+                <img src="assets/images/collection-oriental.jpg" alt="Deep amber perfume bottle beside golden frankincense tears" loading="lazy">
+              </div>
+              <div class="gallery-caption">
+                <h4>Sacred Resins</h4>
+                <span>Atmosphere</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- I. Newsletter -->
+    <section id="newsletter" class="section-pad bg-ivory">
+      <div class="container container-luxury">
+        <div class="newsletter-box reveal-up">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <span class="eyebrow mb-3">Private Circle</span>
+              <h2 class="section-title mb-2">Receive Atelier <em>Dispatches</em></h2>
+              <p class="section-lead mb-0">
+                Seasonal harvest notes, limited-edition bottle releases, and invitations to private olfactory salons.
+              </p>
+            </div>
+            <div class="col-lg-6">
+              <form id="newsletterForm" novalidate>
+                <label for="newsletterEmail" class="visually-hidden">Email address</label>
+                <div class="d-flex flex-column flex-sm-row gap-2">
+                  <input type="email" id="newsletterEmail" class="form-control newsletter-input" placeholder="Enter your email address" required>
+                  <button type="submit" class="btn-luxury flex-shrink-0">
+                    <span>Subscribe</span>
+                  </button>
+                </div>
+                <p id="newsletterFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- J. Minimal Luxury Footer -->
+  <footer class="site-footer">
+    <div class="container container-luxury">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a href="index.html" class="brand-logo text-white mb-3">
+            <span class="brand-mark">S</span>
+            <span class="brand-wordmark">
+              <span class="brand-title">Maison Sylvan</span>
+              <span class="brand-sub">Haute Parfumerie</span>
+            </span>
+          </a>
+          <p class="text-ivory-muted small mt-3 mb-4" style="max-width: 34ch;">
+            An independent botanical perfumery uniting wild Mediterranean flora, rare aged woods, and quiet architectural design.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="Facebook" title="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="YouTube" title="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/products.html">All Fragrances</a></li>
+            <li><a href="pages/about.html">Our Story</a></li>
+            <li><a href="pages/journal.html">Journal</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h4 class="footer-heading">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="pages/collections.html#signature">Signature Collection</a></li>
+            <li><a href="pages/collections.html#floral">Floral Collection</a></li>
+            <li><a href="pages/collections.html#woody">Woody Collection</a></li>
+            <li><a href="pages/collections.html#oriental">Oriental Collection</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h4 class="footer-heading">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="pages/contact.html">Private Consultations</a></li>
+            <li><a href="pages/contact.html#shipping">Shipping &amp; Care</a></li>
+            <li><a href="#newsletter">Private Circle Newsletter</a></li>
+            <li><span class="small text-ivory-muted">concierge@maisonsylvan.example</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <p class="mb-0">&copy; 2026 Maison Sylvan. All rights reserved.</p>
+        <p class="mb-0">Frontend Showcase Only — Shopping bag and inquiry forms operate locally for demonstration.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal fade luxury-modal" id="productDetailModal" tabindex="-1" aria-labelledby="modalProductTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-md-6 bg-cream">
+              <img id="modalProductImg" src="assets/images/product-oud-essence.jpg" alt="Selected fragrance bottle" class="w-100 h-100 object-fit-cover" style="min-height: 360px;">
+            </div>
+            <div class="col-md-6 p-4 p-lg-5 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span id="modalProductCollection" class="small text-uppercase tracking-wide text-muted">Collection</span>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close modal"></button>
+                </div>
+                <h3 id="modalProductTitle" class="font-serif display-6 mb-1">Product Name</h3>
+                <p id="modalProductCategory" class="small text-uppercase text-gold fw-semibold mb-3">Family</p>
+                <p id="modalProductStory" class="small text-muted mb-4"></p>
+
+                <div class="border-top border-bottom py-3 mb-4 small">
+                  <div class="mb-2"><strong class="text-uppercase">Top:</strong> <span id="modalNoteTop"></span></div>
+                  <div class="mb-2"><strong class="text-uppercase">Heart:</strong> <span id="modalNoteHeart"></span></div>
+                  <div><strong class="text-uppercase">Base:</strong> <span id="modalNoteBase"></span></div>
+                </div>
+
+                <div class="mb-4">
+                  <span class="d-block small text-uppercase text-muted mb-2">Flacon Size</span>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="size-option-btn js-modal-size active" data-size="50ml">50 ml</button>
+                    <button type="button" class="size-option-btn js-modal-size" data-size="100ml">100 ml</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between gap-3">
+                <span id="modalProductPrice" class="font-serif fs-2 text-forest">$245</span>
+                <button type="button" id="modalAddToCartBtn" class="btn-luxury flex-grow-1" data-product-id="" data-size="50ml">
+                  <span>Add to Bag</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Demo Modal -->
+  <div class="modal fade luxury-modal" id="accountDemoModal" tabindex="-1" aria-labelledby="accountDemoTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <div class="modal-header border-0 px-0 pt-0">
+          <div>
+            <span class="demo-badge mb-2">Demo Preview Only</span>
+            <h4 id="accountDemoTitle" class="font-serif fs-2 mb-0">Atelier Member Profile</h4>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-0 pb-0">
+          <p class="small text-muted mb-3">
+            Welcome to the Maison Sylvan Private Circle preview. Client accounts and checkout are simulated locally with no backend authentication.
+          </p>
+          <div class="bg-cream p-3 mb-3 small">
+            <div class="fw-semibold text-forest mb-1">Curated Scent Profile</div>
+            <div>Preferred Families: Woody, Smoked Resin, Nocturnal Florals</div>
+            <div>Complimentary Atelier Engraving: Enabled</div>
+          </div>
+          <a href="pages/products.html" class="btn-luxury w-100">
+            <span>Browse All Fragrances</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end luxury-offcanvas" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+    <div class="offcanvas-header border-bottom py-3 px-4">
+      <div>
+        <h4 class="offcanvas-title font-serif fs-3 mb-0" id="cartDrawerLabel">Shopping Bag</h4>
+        <span class="cart-header-eyebrow">Your Fragrance Collection</span>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close shopping bag"></button>
+    </div>
+    <div class="offcanvas-body px-4 d-flex flex-column justify-content-between">
+      <div id="cartItemsContainer"></div>
+
+      <div id="cartDrawerFooter" class="pt-3 border-top mt-3 d-none">
+        <div class="d-flex justify-content-between align-items-baseline mb-2">
+          <span class="text-uppercase small fw-semibold">Subtotal</span>
+          <span id="cartSubtotal" class="font-serif fs-3 text-forest">$0</span>
+        </div>
+        <p class="small text-muted mb-3">Complimentary botanical gift wrapping included.</p>
+        <div id="demoCheckoutNotice" class="small text-muted mb-3">
+          Pay securely via GPay, Credit/Debit Card, or Visa Card.
+        </div>
+        <div class="d-grid gap-2">
+          <button type="button" id="demoCheckoutBtn" class="btn-luxury">
+            <span>Proceed to Order &amp; Payment</span>
+          </button>
+          <button type="button" id="clearCartBtn" class="btn-luxury btn-luxury-outline btn-sm-luxury">
+            <span>Clear Bag</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Toggle -->
+  <div class="chat-toggle" onclick="toggleChat()" role="button" tabindex="0" aria-label="Open GREP-T Chat" aria-controls="chatWidget" aria-expanded="false">
+    <i class="fas fa-comments" aria-hidden="true"></i>
+    <span>How can we help?</span>
+  </div>
+
+  <!-- Chat Widget -->
+  <div class="chat-widget" id="chatWidget" role="dialog" aria-modal="false" aria-label="GREP-T Support Chat" style="display: none;">
+    <div class="chat-header">
+      <img src="assets/logo.png" alt="GREP-T Logo" loading="eager" decoding="async">
+      <div class="stl">
+        <strong>GREP-T</strong>
+        <div class="online-status">Online <span class="dot" aria-hidden="true"></span></div>
+      </div>
+      <button type="button" onclick="toggleChat()" aria-label="Close chat">×</button>
+    </div>
+
+    <div class="chat-body">
+      <div class="message-time" id="currentTime"></div>
+
+      <div class="message-bubble">
+        <img src="assets/logo.png" alt="GREP-T Logo" loading="eager" decoding="async">
+        <p class="pcl">Hi there 👋 How can we help you?</p>
+      </div>
+
+      <p class="connect-title">Connect with us:</p>
+
+      <div class="chat-actions">
+        <a href="tel:+916238202539" title="Call" aria-label="Call GREP-T">
+          <i class="fas fa-phone" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://wa.me/916238202539" title="WhatsApp"
+           target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Vegilsoftdrinks2023@gmail.com"
+           title="Email" target="_blank" rel="noopener noreferrer" aria-label="Email">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div id="atelierToast" class="atelier-toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts: jQuery, Bootstrap 5, GSAP & ScrollTrigger, Custom JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/image-store.js"></script>
+  <script src="js/products.js"></script>
+  <script src="assets/js/orders.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="assets/js/account.js"></script>
+  <script src="js/hero-video.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

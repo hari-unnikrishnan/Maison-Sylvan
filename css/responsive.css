@@ -1,0 +1,301 @@
+/* ==========================================================================
+   MAISON SYLVAN — Responsive Breakpoints
+   Tested targets: 1920px, 1440px, 1024px, 768px, 425px, 375px, 320px
+   ========================================================================== */
+
+@media (min-width: 1440px) {
+  .container-luxury {
+    max-width: 1360px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .nav-list {
+    gap: 1.45rem;
+  }
+
+  .nav-link-item {
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
+  }
+}
+
+@media (max-width: 991.98px) {
+  :root {
+    --header-height: 74px;
+  }
+
+  .hero-bottle-showcase {
+    max-width: 315px;
+  }
+
+  .hero-stage-name {
+    font-size: clamp(2.15rem, 4.2vw, 3.2rem);
+  }
+
+  .hero-quartet-name {
+    font-size: 1.05rem;
+  }
+
+  .story-pillars {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .immersive-showcase {
+    min-height: 70vh;
+  }
+
+  .immersive-overlay {
+    background: linear-gradient(180deg, rgba(26, 41, 32, 0.74) 0%, rgba(26, 41, 32, 0.86) 100%);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .section-pad {
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+  }
+
+  /* Mobile: Stacked Vertical Storytelling Stages (No Pinned Scroll Lock) */
+  .hero-section {
+    height: auto;
+    min-height: 100svh;
+    overflow: clip;
+  }
+
+  .hero-stages-viewport {
+    height: auto;
+  }
+
+  .hero-stage {
+    position: relative;
+    height: auto;
+    min-height: 82svh;
+    padding-top: calc(var(--header-height) + 1.5rem);
+    padding-bottom: 3rem;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .hero-stage--oud {
+    background: linear-gradient(155deg, rgba(11, 24, 16, 0.94), rgba(29, 50, 37, 0.92));
+  }
+
+  .hero-stage--floral {
+    background: linear-gradient(155deg, #f4efe6, #dfd3c2);
+  }
+
+  .hero-stage--amber {
+    background: linear-gradient(155deg, rgba(33, 21, 12, 0.95), rgba(68, 43, 22, 0.92));
+  }
+
+  .hero-stage--midnight {
+    background: linear-gradient(155deg, rgba(15, 14, 21, 0.96), rgba(32, 26, 40, 0.94));
+  }
+
+  .hero-stage--collection {
+    background: linear-gradient(155deg, rgba(13, 26, 18, 0.96), rgba(29, 48, 36, 0.95));
+  }
+
+  .hero-story-hud {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 8.6vw, 3.1rem);
+  }
+
+  .hero-stage-name {
+    font-size: clamp(2rem, 7.6vw, 2.75rem);
+  }
+
+  .hero-subtitle,
+  .hero-stage-desc {
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-bottle-showcase {
+    max-width: 280px;
+    padding: 0.6rem;
+  }
+
+  .story-pillars {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .discovery-filter-bar {
+    gap: 0.5rem;
+    justify-content: flex-start;
+  }
+
+  .discovery-pill {
+    padding: 0.6rem 1.05rem;
+    font-size: 0.68rem;
+  }
+
+  .gallery-slide {
+    width: 78vw;
+  }
+
+  .featured-sort-wrap {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+
+  #featuredProductsGrid .product-body {
+    padding: 1rem 0.9rem 1.05rem;
+  }
+
+  #featuredProductsGrid .product-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  #featuredProductsGrid .product-title {
+    font-size: 1.2rem;
+  }
+
+  #featuredProductsGrid .product-desc {
+    font-size: 0.8rem;
+    line-height: 1.48;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  #featuredProductsGrid .product-actions {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  #featuredProductsGrid .product-family-tag,
+  #featuredProductsGrid .product-concentration,
+  #featuredProductsGrid .product-quickview-btn {
+    font-size: 0.56rem;
+    padding: 0.25rem 0.48rem;
+  }
+
+  #featuredProductsGrid .product-family-tag {
+    top: 0.6rem;
+    left: 0.6rem;
+  }
+
+  #featuredProductsGrid .product-discount-badge {
+    top: 2.35rem;
+    left: 0.6rem;
+    font-size: 0.56rem;
+    padding: 0.2rem 0.44rem;
+  }
+
+  #featuredProductsGrid .product-concentration {
+    display: none;
+  }
+
+  #featuredProductsGrid .product-quickview-btn {
+    left: 0.6rem;
+    bottom: 0.6rem;
+  }
+
+  .chat-toggle {
+    bottom: 1.1rem;
+    right: 1.1rem;
+    padding: 0.7rem 1.05rem;
+    font-size: 0.75rem;
+  }
+
+  .chat-widget {
+    right: 0.75rem;
+    left: 0.75rem;
+    bottom: 4.8rem;
+    width: auto;
+    max-width: 350px;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 425.98px) {
+  .brand-title {
+    font-size: 1.1rem;
+    letter-spacing: 0.16em;
+  }
+
+  .brand-sub {
+    font-size: 0.5rem;
+    letter-spacing: 0.24em;
+  }
+
+  .header-actions {
+    gap: 0.55rem;
+  }
+
+  .product-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-luxury {
+    width: 100%;
+    padding: 0.88rem 1.35rem;
+  }
+
+  .immersive-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 375.98px) {
+  .container,
+  .container-fluid {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .mobile-nav-links a {
+    font-size: 1.55rem;
+  }
+
+  .featured-sort-wrap {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .featured-sort-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #featuredProductsGrid .product-title {
+    font-size: 1.06rem;
+  }
+}
+
+@media (max-width: 320.98px) {
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 0.82rem;
+  }
+
+  .brand-title {
+    font-size: 0.98rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-title {
+    font-size: 1.95rem;
+  }
+
+  .gallery-slide {
+    width: 85vw;
+  }
+}
